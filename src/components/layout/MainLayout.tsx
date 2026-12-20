@@ -62,9 +62,7 @@ export default function MainLayout() {
       target.focus({ preventScroll: true });
       target.scrollIntoView();
     } else {
-      if (!document.activeElement?.matches(".nav-link:not(:focus-visible)")) {
-        document.getElementById("content")?.focus({ preventScroll: true });
-      }
+      document.getElementById("content")?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
     }
   }, [pathname, hash, data]);
