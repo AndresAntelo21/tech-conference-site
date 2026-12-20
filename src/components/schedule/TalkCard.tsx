@@ -82,7 +82,11 @@ export default function TalkCard({
           <button
             className="bookmark"
             aria-pressed={selected}
-            aria-label={"Save " + t.title + " to My Schedule"}
+            aria-label={
+              selected
+                ? `Remove ${t.title} from My Schedule`
+                : `Save ${t.title} to My Schedule`
+            }
             onClick={() => {
               (onBookmark ?? setNotice)(
                 t.title +
