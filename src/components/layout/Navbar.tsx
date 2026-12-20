@@ -1,5 +1,5 @@
 import { NavLink } from "react-router";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 const links = [
   { to: "/", label: "Home" },
@@ -9,6 +9,27 @@ const links = [
 
 export default function Navbar() {
   const menu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const element = menu.current;
+    if (!element) return;
+    function closeOutside(event: Event) {
+      if (element?.open && !event.composedPath().includes(element)) {
+        element.open = false;
+      }
+    }
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    function resetMenu() {
+      if (element) element.open = false;
+    }
+    document.addEventListener("pointerdown", closeOutside, true);
+    document.addEventListener("focusin", closeOutside);
+    desktop.addEventListener("change", resetMenu);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside, true);
+      document.removeEventListener("focusin", closeOutside);
+      desktop.removeEventListener("change", resetMenu);
+    };
+  }, []);
   function closeMenu() {
     if (!menu.current?.open) return;
     menu.current.open = false;
@@ -19,10 +40,6 @@ export default function Navbar() {
       <details
         ref={menu}
         className="group md:hidden"
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget))
-            event.currentTarget.open = false;
-        }}
         onKeyDown={(event) => {
           if (event.key === "Escape") closeMenu();
         }}
