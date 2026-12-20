@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/schedule", "destination": "/index.html" },
+    { "source": "/speakers", "destination": "/index.html" }
+  ]
+}
