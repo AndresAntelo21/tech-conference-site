@@ -319,6 +319,8 @@
   .bookmark {
     height: 32px;
     width: 32px;
+    flex-shrink: 0;
+    border-radius: var(--radius-full);
     background: var(--color-neutral-900);
   }
   .bookmark:hover {
