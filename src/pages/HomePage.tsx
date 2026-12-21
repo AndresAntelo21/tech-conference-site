@@ -75,7 +75,7 @@ export default function HomePage() {
       </section>
       <section>
         <h2 className="section-title">// Featured_speakers</h2>
-        <SpeakerGrid />
+        <SpeakerGrid featuredOnly />
         <Action to="/speakers" label="View all speakers" />
       </section>
       <section>
