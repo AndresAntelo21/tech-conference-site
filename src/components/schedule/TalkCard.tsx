@@ -1,3 +1,4 @@
+import { useEntrance } from "@/hooks/useEntrance";
 import { useState } from "react";
 import { useConference } from "@/hooks/useConference";
 import type { Session } from "@/types/conference";
@@ -16,19 +17,21 @@ export default function TalkCard({
   const [open, setOpen] = useState(false);
   const Heading = highlight ? "h3" : compact ? "h4" : "h2";
   const [notice, setNotice] = useState("");
+  const details = useEntrance<HTMLDivElement>(open, 5);
+  const ticketId = compact ? "modal-" + t.id : t.id;
   const selected = saved.includes(t.id);
   return (
     <article
-      id={t.id}
+      id={ticketId}
       tabIndex={-1}
-      aria-labelledby={t.id + "-title"}
+      aria-labelledby={ticketId + "-title"}
       className="ticket"
       style={{ backgroundColor: t.track.color }}
     >
       <div className="ticket-track text-preset-6-medium">{t.track.name}</div>
       <div className="ticket-body">
         <Heading
-          id={t.id + "-title"}
+          id={ticketId + "-title"}
           className="text-preset-2-mobile md:text-preset-2-tablet lg:text-preset-2"
         >
           {t.title}
@@ -58,7 +61,7 @@ export default function TalkCard({
           </button>
         )}
         {open && (
-          <div className="mt-200 space-y-150 text-sm">
+          <div ref={details} className="mt-200 space-y-150 text-sm">
             <p>{t.description}</p>
             <p>
               <strong>Location:</strong> {t.location}

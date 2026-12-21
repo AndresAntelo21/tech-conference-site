@@ -1,4 +1,5 @@
-﻿import { useEffect, useRef, useState } from "react";
+import { useEntrance } from "@/hooks/useEntrance";
+import { useEffect, useRef, useState } from "react";
 import { Outlet, useLocation } from "react-router";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -20,6 +21,7 @@ export default function MainLayout() {
   const [failed, setFailed] = useState(false);
   const [saved, setSaved] = useState(loadSaved);
   const { pathname, hash } = useLocation();
+  const entrance = useEntrance<HTMLElement>(data ? pathname : false);
   const previousPath = useRef(pathname);
   useEffect(() => {
     const controller = new AbortController();
@@ -81,7 +83,12 @@ export default function MainLayout() {
         Skip to content
       </a>
       <Header />
-      <main tabIndex={-1} id="content" className="mt-400 md:mt-500">
+      <main
+        ref={entrance}
+        tabIndex={-1}
+        id="content"
+        className="mt-400 md:mt-500"
+      >
         {failed ? (
           <p role="alert">
             Could not load conference data.{" "}
