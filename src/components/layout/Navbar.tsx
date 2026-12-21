@@ -1,3 +1,4 @@
+import { useEntrance } from "@/hooks/useEntrance";
 import { NavLink, useLocation } from "react-router";
 import { useEffect, useRef, useState } from "react";
 
@@ -12,7 +13,7 @@ export default function Navbar() {
   return (
     <nav aria-label="Main">
       <MobileMenu key={location.key} />
-      <div className="hidden md:block">
+      <div className="desktop-links hidden md:block">
         <NavLinks />
       </div>
     </nav>
@@ -21,12 +22,14 @@ export default function Navbar() {
 
 function MobileMenu() {
   const [open, setOpen] = useState(false);
+  const entrance = useEntrance<HTMLDivElement>(open, -8);
   const menu = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
     function closeOutside(event: Event) {
+      if (event.type === "focusin" && event.target === document.body) return;
       if (menu.current && !event.composedPath().includes(menu.current))
         setOpen(false);
     }
@@ -76,9 +79,12 @@ function MobileMenu() {
       <div
         id="mobile-navigation"
         hidden={!open}
-        className="absolute inset-x-[-1rem] top-800 z-10 bg-neutral-800 px-200 pt-300 pb-500"
+        tabIndex={-1}
+        className="fixed inset-x-0 top-800 bottom-0 z-10 overflow-y-auto overscroll-contain bg-neutral-800 px-200 pt-300 pb-500"
       >
-        <NavLinks />
+        <div ref={entrance}>
+          <NavLinks />
+        </div>
       </div>
     </div>
   );
@@ -91,7 +97,6 @@ function NavLinks() {
         <li key={to}>
           <NavLink
             to={to}
-
             className="nav-link text-preset-6-medium flex h-500 items-center justify-center px-300"
           >
             {label}
